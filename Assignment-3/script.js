@@ -77,8 +77,15 @@ async function loadProducts() {
 
         if (detailName) {
             detailName.textContent = "Product could not be loaded.";
+        }
+
+        if (detailPrice) {
             detailPrice.textContent = "";
+        }
+
+        if (detailButton) {
             detailButton.textContent = "Unavailable";
+            detailButton.disabled = true;
         }
     }
 }
@@ -101,22 +108,22 @@ function renderProductGrid(gridId, category) {
     });
 
     grid.innerHTML = categoryProducts.map((product) => {
-        // Only the first product has a separate detail page.
-        const productName = product.id === 1
-            ? `<a href="product.html" class="text-dark text-decoration-none">
-                   ${product.name}
-               </a>`
-            : product.name;
+        // Every product name and image opens its own detail page.
+        const productPage = `product.html?id=${encodeURIComponent(product.id)}`;
 
-        const productImage = product.id === 1
-            ? `<a href="product.html">
-                   <img src="${product.image}"
-                        class="card-img-top product-img mb-2"
-                        alt="${product.name}">
-               </a>`
-            : `<img src="${product.image}"
-                    class="card-img-top product-img mb-2"
-                    alt="${product.name}">`;
+        const productName = `
+            <a href="${productPage}" class="text-dark text-decoration-none">
+                ${product.name}
+            </a>
+        `;
+
+        const productImage = `
+            <a href="${productPage}">
+                <img src="${product.image}"
+                     class="card-img-top product-img mb-2"
+                     alt="${product.name}">
+            </a>
+        `;
 
         return `
             <div class="col">
@@ -212,30 +219,58 @@ function setupProductDetail() {
         return;
     }
 
-    // Product 1 is the necklace shown on the detail page.
-    const product = products.find((item) => item.id === 1);
+    // Read the selected product ID from the URL.
+    // If no ID is provided, show product 1 by default.
+    const params = new URLSearchParams(window.location.search);
+    const productId = Number(params.get("id")) || 1;
+
+    const product = products.find((item) => item.id === productId);
 
     if (!product) {
-        document.getElementById("detail-name").textContent =
-            "Product not found.";
-        document.getElementById("detail-price").textContent = "";
+        const detailName = document.getElementById("detail-name");
+        const detailPrice = document.getElementById("detail-price");
+        const detailOldPrice = document.getElementById("detail-old-price");
+        const detailImage = document.getElementById("detail-image");
+
+        if (detailName) detailName.textContent = "Product not found.";
+        if (detailPrice) detailPrice.textContent = "";
+        if (detailOldPrice) detailOldPrice.textContent = "";
+        if (detailImage) detailImage.removeAttribute("src");
+
         button.textContent = "Unavailable";
+        button.disabled = true;
         return;
     }
 
-    document.getElementById("detail-name").textContent = product.name;
-    document.getElementById("detail-price").textContent =
-        formatPrice(product.price);
-    document.getElementById("detail-old-price").textContent =
-        formatPrice(product.originalPrice);
+    const detailName = document.getElementById("detail-name");
+    const detailPrice = document.getElementById("detail-price");
+    const detailOldPrice = document.getElementById("detail-old-price");
+    const detailImage = document.getElementById("detail-image");
+
+    if (detailName) {
+        detailName.textContent = product.name;
+    }
+
+    if (detailPrice) {
+        detailPrice.textContent = formatPrice(product.price);
+    }
+
+    if (detailOldPrice) {
+        detailOldPrice.textContent = formatPrice(product.originalPrice);
+    }
+
+    // Update the main product image, if the image element exists.
+    if (detailImage) {
+        detailImage.src = product.image;
+        detailImage.alt = product.name;
+    }
 
     button.disabled = false;
     button.textContent = "Add to basket";
 
     button.addEventListener("click", () => {
-        const quantity = Number(
-            document.getElementById("detail-quantity").value
-        );
+        const quantityInput = document.getElementById("detail-quantity");
+        const quantity = quantityInput ? Number(quantityInput.value) : 1;
 
         addToCart(product, quantity);
 
