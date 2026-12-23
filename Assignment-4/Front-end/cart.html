@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Etsy-Inspired Store | Cart</title>
+
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+        rel="stylesheet"
+    >
+
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+        rel="stylesheet"
+    >
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+<header class="site-header">
+    <nav class="container-fluid px-3 px-lg-5" aria-label="Main navigation">
+        <div class="top-bar">
+            <a class="logo" href="index.html">Etsy</a>
+
+            <a class="header-button" href="index.html#gift-categories">
+                <i class="bi bi-list" aria-hidden="true"></i>
+                <span class="d-none d-lg-inline">Categories</span>
+                <span class="visually-hidden">View categories</span>
+            </a>
+
+            <form class="search-bar" role="search">
+                <label class="visually-hidden" for="site-search">
+                    Search products
+                </label>
+
+                <input
+                    id="site-search"
+                    class="search-input"
+                    type="search"
+                    placeholder="Search for anything"
+                >
+
+                <button class="search-btn" type="submit" aria-label="Search">
+                    <i class="bi bi-search" aria-hidden="true"></i>
+                </button>
+            </form>
+
+            <a id="auth-link" href="login.html" class="header-button auth-link">
+                Sign in
+            </a>
+
+            <a class="header-button cart-link" href="cart.html" aria-label="View cart">
+                <i class="bi bi-bag-fill" aria-hidden="true"></i>
+                <span class="cart-count">0</span>
+            </a>
+        </div>
+
+        <ul class="category-nav">
+            <li><a href="index.html#jewellery">Jewellery</a></li>
+            <li><a href="index.html#birthday">Birthday Gifts</a></li>
+            <li><a href="index.html#gift-categories">Gift Categories</a></li>
+            <li><a href="index.html#gold">Gold Jewellery</a></li>
+            <li><a href="product.html">Featured Product</a></li>
+        </ul>
+    </nav>
+</header>
+
+<main class="container-fluid px-3 px-lg-5 py-4">
+    <h1 class="h3 fw-bold mb-4">Your shopping cart</h1>
+
+    <p id="page-message" class="page-message" role="status"></p>
+
+    <div class="row g-4">
+        <section class="col-lg-7">
+            <h2 class="h5 fw-bold mb-3">Cart items</h2>
+
+            <div id="cart-items"></div>
+
+            <div class="d-flex justify-content-between border-top pt-3 mt-3">
+                <h2 class="h5 fw-bold">Estimated total</h2>
+                <p id="cart-total" class="h5 fw-bold">USD 0.00</p>
+            </div>
+
+            <p class="small text-secondary">
+                The server calculates the final total using current database prices.
+            </p>
+        </section>
+
+        <section class="col-lg-5">
+            <div class="card border-0 shadow-sm rounded-4 p-4">
+                <h2 class="h5 fw-bold mb-3">Checkout</h2>
+
+                <p class="text-secondary small">
+                    Sign in to place an order. Orders are saved for demonstration
+                    purposes; no payment is processed.
+                </p>
+
+                <form id="checkout-form" novalidate>
+                    <div class="mb-3">
+                        <label for="name" class="form-label fw-semibold">
+                            Full name
+                        </label>
+
+                        <input
+                            id="name"
+                            class="form-control"
+                            type="text"
+                            autocomplete="name"
+                            aria-describedby="name-error"
+                        >
+
+                        <div id="name-error" class="text-danger small mt-1"></div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="email" class="form-label fw-semibold">
+                            Email
+                        </label>
+
+                        <input
+                            id="email"
+                            class="form-control"
+                            type="email"
+                            autocomplete="email"
+                            aria-describedby="email-error"
+                        >
+
+                        <div id="email-error" class="text-danger small mt-1"></div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="phone" class="form-label fw-semibold">
+                            Phone
+                        </label>
+
+                        <input
+                            id="phone"
+                            class="form-control"
+                            type="tel"
+                            placeholder="03001234567"
+                            autocomplete="tel"
+                            aria-describedby="phone-error"
+                        >
+
+                        <div id="phone-error" class="text-danger small mt-1"></div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="address" class="form-label fw-semibold">
+                            Address
+                        </label>
+
+                        <textarea
+                            id="address"
+                            class="form-control"
+                            rows="3"
+                            autocomplete="street-address"
+                            aria-describedby="address-error"
+                        ></textarea>
+
+                        <div id="address-error" class="text-danger small mt-1"></div>
+                    </div>
+
+                    <button
+                        type="submit"
+                        class="btn btn-dark w-100 rounded-pill py-2 fw-bold"
+                    >
+                        Place order
+                    </button>
+
+                    <p id="checkout-message" class="mt-3 mb-0" role="status"></p>
+                </form>
+            </div>
+        </section>
+    </div>
+</main>
+
+<footer class="etsy-footer">
+    <div class="container-fluid px-3 px-lg-5">
+        <h2 class="footer-mission">We’re on a mission to keep commerce human.</h2>
+
+        <div class="row g-4 footer-columns">
+            <div class="col-6 col-lg-3">
+                <h3>Shop</h3>
+                <ul>
+                    <li><a href="index.html#jewellery">Jewellery</a></li>
+                    <li><a href="index.html#birthday">Birthday gifts</a></li>
+                    <li><a href="index.html#gift-categories">Gift categories</a></li>
+                </ul>
+            </div>
+
+            <div class="col-6 col-lg-3">
+                <h3>Sell</h3>
+                <ul>
+                    <li><a href="https://www.etsy.com/sell">Sell on Etsy</a></li>
+                    <li><a href="https://www.etsy.com/">Etsy marketplace</a></li>
+                </ul>
+            </div>
+
+            <div class="col-6 col-lg-3">
+                <h3>About</h3>
+                <ul>
+                    <li><a href="https://www.etsy.com/about">About Etsy</a></li>
+                    <li><a href="https://www.etsy.com/legal">Policies</a></li>
+                </ul>
+            </div>
+
+            <div class="col-6 col-lg-3">
+                <h3>Help</h3>
+                <ul>
+                    <li><a href="https://help.etsy.com/">Help Centre</a></li>
+                    <li><a href="cart.html">Your cart</a></li>
+                    <li><a href="login.html">Your account</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <span><i class="bi bi-globe"></i> Pakistan</span>
+            <span>Educational project inspired by Etsy.</span>
+        </div>
+    </div>
+</footer>
+
+<script src="js/common.js"></script>
+<script src="js/cart.js"></script>
+</body>
+</html>
