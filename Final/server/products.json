@@ -1,0 +1,163 @@
+
+[
+  {
+    "id": 1,
+    "category": "jewellery",
+    "name": "Custom Name Necklace",
+    "price": 12.99,
+    "originalPrice": 25.99,
+    "image": "images/jewellery_1.avif"
+  },
+  {
+    "id": 2,
+    "category": "jewellery",
+    "name": "Dainty Birthstone Ring in Gold",
+    "price": 18.50,
+    "originalPrice": 35.00,
+    "image": "images/jewellery_2.avif"
+  },
+  {
+    "id": 3,
+    "category": "jewellery",
+    "name": "Handwritten Signature Bracelet",
+    "price": 9.75,
+    "originalPrice": 19.50,
+    "image": "images/jewellery_3.avif"
+  },
+  {
+    "id": 4,
+    "category": "jewellery",
+    "name": "Initial Coin Pendant Necklace",
+    "price": 24.99,
+    "originalPrice": 45.00,
+    "image": "images/jewellery_4.avif"
+  },
+  {
+    "id": 5,
+    "category": "gold",
+    "name": "14K Solid Gold Tiny Hoop Earring",
+    "price": 45.00,
+    "originalPrice": 60.00,
+    "image": "images/14k_1.avif"
+  },
+  {
+    "id": 6,
+    "category": "gold",
+    "name": "Cartilage Tragus Stud with Diamond",
+    "price": 120.50,
+    "originalPrice": 150.00,
+    "image": "images/14k_2.avif"
+  },
+  {
+    "id": 7,
+    "category": "gold",
+    "name": "Gold Helix Piercing Jewelry",
+    "price": 85.25,
+    "originalPrice": 110.00,
+    "image": "images/14k_3.avif"
+  },
+  {
+    "id": 8,
+    "category": "gold",
+    "name": "Minimalist Gold Conch Earring",
+    "price": 55.99,
+    "originalPrice": 75.00,
+    "image": "images/14k_4.avif"
+  },
+  {
+    "id": 9,
+    "category": "birthday",
+    "name": "Personalized Glasses Case",
+    "price": 8.96,
+    "originalPrice": 35.85,
+    "image": "images/bday_1.webp"
+  },
+  {
+    "id": 10,
+    "category": "birthday",
+    "name": "Personalized Birthstone Necklace",
+    "price": 17.58,
+    "originalPrice": 39.05,
+    "image": "images/bday_2.avif"
+  },
+  {
+    "id": 11,
+    "category": "birthday",
+    "name": "Glass Birth Month Flower",
+    "price": 1.90,
+    "originalPrice": 3.80,
+    "image": "images/bday_3.webp"
+  },
+  {
+    "id": 12,
+    "category": "birthday",
+    "name": "Family Name Necklace with Heart",
+    "price": 17.10,
+    "originalPrice": 42.75,
+    "image": "images/bday_4.webp"
+  },
+  {
+    "id": 13,
+    "category": "gothic",
+    "name": "Gothic Black Cross Necklace",
+    "price": 19.99,
+    "originalPrice": 32.99,
+    "image": "images/gothic_1.webp"
+  },
+  {
+    "id": 14,
+    "category": "gothic",
+    "name": "Dark Silver Gothic Ring",
+    "price": 15.50,
+    "originalPrice": 27.99,
+    "image": "images/gothic_2.webp"
+  },
+  {
+    "id": 15,
+    "category": "gothic",
+    "name": "Vintage Gothic Pendant",
+    "price": 22.00,
+    "originalPrice": 36.00,
+    "image": "images/gothic_3.webp"
+  },
+  {
+    "id": 16,
+    "category": "gothic",
+    "name": "Black Statement Gothic Earrings",
+    "price": 18.75,
+    "originalPrice": 29.99,
+    "image": "images/gothic_4.webp"
+  },
+  {
+    "id": 17,
+    "category": "gifts",
+    "name": "Personalised Tree Decorations",
+    "price": 14.99,
+    "originalPrice": 22.99,
+    "image": "images/gift_1.webp"
+  },
+  {
+    "id": 18,
+    "category": "gifts",
+    "name": "Citrine Jewellery",
+    "price": 29.99,
+    "originalPrice": 45.99,
+    "image": "images/gift_2.webp"
+  },
+  {
+    "id": 19,
+    "category": "gifts",
+    "name": "Advent Calendars",
+    "price": 24.50,
+    "originalPrice": 34.99,
+    "image": "images/gift_3.webp"
+  },
+  {
+    "id": 20,
+    "category": "gifts",
+    "name": "Host and Hostess Gifts",
+    "price": 19.99,
+    "originalPrice": 29.99,
+    "image": "images/gift_4.webp"
+  }
+]
