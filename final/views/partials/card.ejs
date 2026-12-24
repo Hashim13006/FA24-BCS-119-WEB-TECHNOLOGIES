@@ -1,0 +1,22 @@
+<div class="col">
+<% const gift = p.category === 'gifts'; %>
+<div class="card h-100 border-0 product-card <%= gift ? 'position-relative' : '' %> p-2 bg-transparent">
+  <a href="/products/<%= p.id %>" class="text-decoration-none text-dark">
+    <img src="<%= p.image %>" class="card-img-top <%= gift ? 'gift-img' : 'product-img' %> mb-2" alt="<%= p.name %>">
+    <% if (gift) { %>
+      <div class="card-pill position-absolute bottom-0 start-50 translate-middle-x mb-3 bg-white px-3 py-2 rounded-pill shadow-sm d-flex align-items-center gap-2 text-dark fw-semibold small text-nowrap"><i class="bi bi-search"></i> <%= p.name %></div>
+    <% } else { %>
+      <div class="card-body px-1 py-0">
+        <p class="card-title text-truncate mb-2 text-dark"><%= p.name %></p>
+        <div class="d-flex flex-wrap align-items-center gap-2">
+          <span class="sale-price fw-bold text-success">USD <%= p.price.toFixed(2) %></span>
+          <% if (p.originalPrice) { %><span class="original-price text-muted text-decoration-line-through small">USD <%= p.originalPrice.toFixed(2) %></span><% } %>
+        </div>
+      </div>
+    <% } %>
+  </a>
+  <% if (gift) { %><span class="fw-bold text-success">USD <%= p.price.toFixed(2) %></span><% } %>
+  <% if (p.stock === 0) { %><span class="badge bg-danger">Out of stock</span><% } else if (p.stock < L) { %><span class="badge bg-warning text-dark">Low stock</span><% } %>
+  <button class="btn btn-dark btn-sm w-100 mt-2 add-to-cart" type="button" data-id="<%= p.id %>" data-name="<%= p.name %>" data-price="<%= p.price %>" data-image="<%= p.image %>" <%= p.stock === 0 ? 'disabled' : '' %>>Add to Cart</button>
+</div>
+</div>
