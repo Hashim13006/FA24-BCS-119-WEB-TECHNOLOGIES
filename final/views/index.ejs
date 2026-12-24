@@ -1,0 +1,41 @@
+<%- include('partials/header') %>
+<main>
+<div class="container-fluid px-3 px-lg-5 py-4">
+<form class="row g-2 mb-3" action="/">
+  <div class="col-md-4"><input class="form-control" name="q" value="<%= q %>" placeholder="Search by name"></div>
+  <div class="col-md-3"><select class="form-select" name="category">
+    <option value="">All categories</option>
+    <% categories.forEach(c => { %><option value="<%= c %>" <%= c === category ? 'selected' : '' %>><%= c %></option><% }) %>
+  </select></div>
+  <div class="col-md-3"><select class="form-select" name="sort">
+    <% [['newest','Newest'],['price_asc','Price: low to high'],['price_desc','Price: high to low']].forEach(([v,t]) => { %><option value="<%= v %>" <%= v === sort ? 'selected' : '' %>><%= t %></option><% }) %>
+  </select></div>
+  <div class="col-md-2"><button class="btn btn-dark w-100 rounded-pill">Search</button></div>
+</form>
+<p>Showing <%= products.length %> of <%= count %> products</p>
+<% if (!count) { %>
+  <p class="text-secondary"><%= q || category ? 'No products match your search' : 'No products available' %></p>
+<% } else { %>
+<% const titles = { jewellery: 'Custom made jewellery', gold: '14K Gold tragus', gifts: 'Gift as special as they are', birthday: 'Custom birthday gifts', gothic: 'Gothic' };
+const grouped = sort === 'newest';
+const groups = grouped ? Object.keys(titles).map(key => [key, products.filter(p => p.category === key)]).filter(g => g[1].length) : [['', products]]; %>
+<% groups.forEach(([key, list]) => { %>
+<section class="py-3">
+  <% if (key) { %><div class="d-flex justify-content-between align-items-center gap-3 mb-3">
+    <h2 class="h3 fw-semibold mb-0 text-dark"><%= titles[key] %></h2>
+    <% if (key !== 'gifts') { %><a class="btn btn-outline-dark rounded-pill btn-sm px-3 fw-semibold" href="/?category=<%= key %>">View all</a><% } %>
+  </div><% } %>
+  <div class="row row-cols-2 row-cols-md-3 row-cols-lg-4 g-3 g-lg-4">
+    <% list.forEach(p => { %><%- include('partials/card', { p, L }) %><% }) %>
+  </div>
+</section>
+<% }) %>
+<nav class="mt-4"><ul class="pagination justify-content-center">
+  <li class="page-item <%= page === 1 ? 'disabled' : '' %>"><a class="page-link" href="<%= link(Math.max(1, page - 1)) %>">Previous</a></li>
+  <% for (let i = 1; i <= pages; i++) { %><li class="page-item <%= i === page ? 'active' : '' %>"><a class="page-link" href="<%= link(i) %>"><%= i %></a></li><% } %>
+  <li class="page-item <%= page === pages ? 'disabled' : '' %>"><a class="page-link" href="<%= link(Math.min(pages, page + 1)) %>">Next</a></li>
+</ul></nav>
+<% } %>
+</div>
+</main>
+<%- include('partials/footer') %>

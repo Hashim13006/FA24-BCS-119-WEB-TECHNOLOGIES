@@ -1,0 +1,132 @@
+<%- include('partials/header') %>
+<main>
+    <div class="assurance">
+        <span><i class="bi bi-shield-check"></i> Shop our demo store</span>
+        <span><i class="bi bi-person"></i> Account login</span>
+        <span><i class="bi bi-star"></i> Etsy-inspired design</span>
+    </div>
+
+    <div class="container-fluid px-3 px-lg-5 breadcrumbs">
+        <a href="/">Home</a>
+        <span aria-hidden="true">›</span>
+        <a href="/#jewellery">Jewellery</a>
+        <span aria-hidden="true">›</span>
+        <span><%= product.name %></span>
+    </div>
+
+    <section class="container-fluid px-3 px-lg-5 section-space">
+        <div class="row g-4 align-items-start">
+            <div class="col-lg-5">
+                <div class="product-image-wrap">
+                    <img id="detail-image" src="<%= product.image %>" class="main-img" alt="<%= product.name %>">
+
+                    <span class="product-badge">Featured pick</span>
+                </div>
+            </div>
+
+            <div class="col-lg-4">
+                <h1 id="detail-name" class="product-title"><%= product.name %></h1>
+
+                <p class="seller-line">
+                    <strong>Handmade Collection</strong>
+                    <i class="bi bi-patch-check-fill text-purple"></i>
+                </p>
+
+                <h2 class="product-subtitle">Item highlights</h2>
+
+                <ul class="highlight-list">
+                    <li><i class="bi bi-gem"></i> Personalized jewellery</li>
+                    <li><i class="bi bi-gift"></i> Gift-inspired design</li>
+                    <li><i class="bi bi-heart"></i> Featured necklace</li>
+                </ul>
+
+                <h2 class="product-subtitle">Description</h2>
+
+                <p class="spaced"><%= product.name %></p>
+
+                <p><%= product.description %></p>
+<p>Category: <%= product.category %></p>
+            </div>
+
+            <div class="col-lg-3">
+                <div class="purchase-box">
+                    <p class="text-secondary small mb-1">Featured item</p>
+
+                    <p id="detail-price" class="h3 fw-bold mb-1">USD <%= product.price.toFixed(2) %></p>
+<% if (product.originalPrice) { %><p class="text-secondary text-decoration-line-through mb-3">USD <%= product.originalPrice.toFixed(2) %></p><% } %>
+<p><%= product.stock > 0 ? 'In stock' : 'Out of stock' %></p>
+
+                    
+
+                    <label for="detail-quantity" class="form-label fw-bold">
+                        Quantity
+                    </label>
+
+                    <select id="detail-quantity" class="form-select mb-3">
+                        <option value="1" selected>1</option>
+                        <option value="2">2</option>
+                        <option value="3">3</option>
+                        <option value="4">4</option>
+                        <option value="5">5</option>
+                    </select>
+
+                    <button id="detail-add" class="btn btn-dark w-100 rounded-pill py-3 fw-bold add-to-cart" type="button" data-id="<%= product.id %>" data-name="<%= product.name %>" data-price="<%= product.price %>" data-image="<%= product.image %>" <%= product.stock === 0 ? "disabled" : "" %>>Add to Basket</button>
+
+                    <p
+                        id="page-message"
+                        class="small mt-3 mb-0"
+                        role="status"
+                        aria-live="polite"
+                    ></p>
+
+                    <hr>
+
+                    <h2 class="h6 fw-bold">Delivery and checkout</h2>
+
+                    <p class="small text-secondary mb-0">
+                        Sign in to place a demonstration order.
+                        No payment is processed.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="container-fluid px-3 px-lg-5 section-space">
+        <div class="section-heading">
+            <h2>Similar items</h2>
+            <a class="view-link" href="/">See all products</a>
+        </div>
+
+        <div
+            id="grid-similar"
+            class="row row-cols-2 row-cols-md-3 row-cols-lg-4 g-3 g-lg-4"
+        >
+            <% similar.forEach(p => { %>
+<div class="col"><div class="card h-100 border-0 shadow-sm p-2"><a class="text-decoration-none text-dark" href="/products/<%= p.id %>">
+<img class="card-img-top" src="<%= p.image %>" alt="<%= p.name %>">
+<div class="card-body px-1"><p class="mb-1"><%= p.name %></p><strong>USD <%= p.price.toFixed(2) %></strong></div></a></div></div>
+<% }) %>
+        </div>
+    </section>
+
+    <section class="container-fluid px-3 px-lg-5 section-space">
+        <h2 class="section-title mb-4">About this item</h2>
+
+        <div class="row g-4">
+            <div class="col-md-6">
+                <h3 class="h5 fw-bold">Highlights</h3>
+                <p>Personalized jewellery presented as a featured product.</p>
+            </div>
+
+            <div class="col-md-6">
+                <h3 class="h5 fw-bold">Description</h3>
+                <p>
+                    Product information and prices are loaded from the
+                    database through the backend API.
+                </p>
+            </div>
+        </div>
+    </section>
+</main>
+<%- include('partials/footer') %>
