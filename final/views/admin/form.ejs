@@ -1,0 +1,16 @@
+<%- include('../partials/header') %>
+<main class="container py-4" style="max-width:640px">
+<h1 class="h3"><%= title %></h1>
+<% if (errors.length) { %><div class="alert alert-danger"><% errors.forEach(e => { %><div><%= e %></div><% }) %></div><% } %>
+<form method="post" action="<%= action %>" novalidate>
+<% ['name','price','originalPrice','image','stock'].forEach(k => { %>
+  <label class="form-label"><%= k %></label><input class="form-control mb-3" name="<%= k %>" value="<%= values[k] ?? '' %>">
+<% }) %>
+  <label class="form-label">category</label>
+  <select class="form-select mb-3" name="category"><option value="">Choose</option>
+  <% options.forEach(c => { %><option value="<%= c %>" <%= values.category === c ? 'selected' : '' %>><%= c %></option><% }) %></select>
+  <label class="form-label">description</label><textarea class="form-control mb-3" name="description"><%= values.description ?? '' %></textarea>
+  <button class="btn btn-dark rounded-pill">Save</button>
+</form>
+</main>
+<%- include('../partials/footer') %>
