@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Etsy-Inspired Store | Product</title>
+
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+        rel="stylesheet"
+    >
+
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+        rel="stylesheet"
+    >
+
+    <link rel="stylesheet" href="page.css">
+</head>
+
+<body>
+<header class="site-header">
+    <nav class="container-fluid px-3 px-lg-5" aria-label="Main navigation">
+        <div class="top-bar">
+            <a class="logo" href="index.html">Etsy</a>
+
+            <a class="header-button" href="index.html#gift-categories">
+                <i class="bi bi-list" aria-hidden="true"></i>
+                <span class="d-none d-lg-inline">Categories</span>
+                <span class="visually-hidden">View categories</span>
+            </a>
+
+            <form class="search-bar" role="search">
+                <label class="visually-hidden" for="site-search">
+                    Search products
+                </label>
+
+                <input
+                    id="site-search"
+                    class="search-input"
+                    type="search"
+                    placeholder="Search for anything"
+                >
+
+                <button class="search-btn" type="submit" aria-label="Search">
+                    <i class="bi bi-search" aria-hidden="true"></i>
+                </button>
+            </form>
+
+            <a id="auth-link" href="login.html" class="header-button auth-link">
+                Sign in
+            </a>
+
+            <a class="header-button cart-link" href="cart.html" aria-label="View cart">
+                <i class="bi bi-bag-fill" aria-hidden="true"></i>
+                <span class="cart-count">0</span>
+            </a>
+        </div>
+
+        <ul class="category-nav">
+            <li><a href="index.html#jewellery">Jewellery</a></li>
+            <li><a href="index.html#birthday">Birthday Gifts</a></li>
+            <li><a href="index.html#gift-categories">Gift Categories</a></li>
+            <li><a href="index.html#gold">Gold Jewellery</a></li>
+            <li><a href="product.html">Featured Product</a></li>
+        </ul>
+    </nav>
+</header>
+
+<main>
+    <div class="assurance">
+        <span><i class="bi bi-shield-check"></i> Shop our demo store</span>
+        <span><i class="bi bi-person"></i> Account login</span>
+        <span><i class="bi bi-star"></i> Etsy-inspired design</span>
+    </div>
+
+    <div class="container-fluid px-3 px-lg-5 breadcrumbs">
+        <a href="index.html">Home</a>
+        <span aria-hidden="true">›</span>
+        <a href="index.html#jewellery">Jewellery</a>
+        <span aria-hidden="true">›</span>
+        <span>Featured product</span>
+    </div>
+
+    <section class="container-fluid px-3 px-lg-5 section-space">
+        <div class="row g-4 align-items-start">
+            <div class="col-lg-5">
+                <div class="product-image-wrap">
+                    <img
+                        id="detail-image"
+                        src="images/jewellery_1.avif"
+                        class="main-img"
+                        alt="Personalized name necklace"
+                    >
+
+                    <span class="product-badge">Featured pick</span>
+                </div>
+            </div>
+
+            <div class="col-lg-4">
+                <h1 id="detail-name" class="product-title">
+                    Loading product...
+                </h1>
+
+                <p class="seller-line">
+                    <strong>Handmade Collection</strong>
+                    <i class="bi bi-patch-check-fill text-purple"></i>
+                </p>
+
+                <h2 class="product-subtitle">Item highlights</h2>
+
+                <ul class="highlight-list">
+                    <li><i class="bi bi-gem"></i> Personalized jewellery</li>
+                    <li><i class="bi bi-gift"></i> Gift-inspired design</li>
+                    <li><i class="bi bi-heart"></i> Featured necklace</li>
+                </ul>
+
+                <h2 class="product-subtitle">Description</h2>
+
+                <p class="spaced">PERSONALIZED JEWELRY</p>
+
+                <p>
+                    Celebrate your name, a loved one, or a meaningful word
+                    with a personalized necklace.
+                </p>
+
+                <p>
+                    This is a demonstration product for an educational
+                    e-commerce project.
+                </p>
+            </div>
+
+            <div class="col-lg-3">
+                <div class="purchase-box">
+                    <p class="text-secondary small mb-1">Featured item</p>
+
+                    <p id="detail-price" class="h3 fw-bold mb-1">
+                        Loading...
+                    </p>
+
+                    <p
+                        id="detail-old-price"
+                        class="text-secondary text-decoration-line-through mb-3"
+                    ></p>
+
+                    <label for="detail-quantity" class="form-label fw-bold">
+                        Quantity
+                    </label>
+
+                    <select id="detail-quantity" class="form-select mb-3">
+                        <option value="1" selected>1</option>
+                        <option value="2">2</option>
+                        <option value="3">3</option>
+                        <option value="4">4</option>
+                        <option value="5">5</option>
+                    </select>
+
+                    <button
+                        id="detail-add"
+                        class="btn btn-dark w-100 rounded-pill py-3 fw-bold"
+                        type="button"
+                        disabled
+                    >
+                        Loading product...
+                    </button>
+
+                    <p
+                        id="page-message"
+                        class="small mt-3 mb-0"
+                        role="status"
+                        aria-live="polite"
+                    ></p>
+
+                    <hr>
+
+                    <h2 class="h6 fw-bold">Delivery and checkout</h2>
+
+                    <p class="small text-secondary mb-0">
+                        Sign in to place a demonstration order.
+                        No payment is processed.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="container-fluid px-3 px-lg-5 section-space">
+        <div class="section-heading">
+            <h2>Similar items</h2>
+            <a class="view-link" href="index.html">See all products</a>
+        </div>
+
+        <div
+            id="grid-similar"
+            class="row row-cols-2 row-cols-md-3 row-cols-lg-4 g-3 g-lg-4"
+        >
+            <p class="loading-message">Loading products...</p>
+        </div>
+    </section>
+
+    <section class="container-fluid px-3 px-lg-5 section-space">
+        <h2 class="section-title mb-4">About this item</h2>
+
+        <div class="row g-4">
+            <div class="col-md-6">
+                <h3 class="h5 fw-bold">Highlights</h3>
+                <p>Personalized jewellery presented as a featured product.</p>
+            </div>
+
+            <div class="col-md-6">
+                <h3 class="h5 fw-bold">Description</h3>
+                <p>
+                    Product information and prices are loaded from the
+                    database through the backend API.
+                </p>
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer class="etsy-footer">
+    <div class="container-fluid px-3 px-lg-5">
+        <h2 class="footer-mission">We’re on a mission to keep commerce human.</h2>
+
+        <div class="row g-4 footer-columns">
+            <div class="col-6 col-lg-3">
+                <h3>Shop</h3>
+                <ul>
+                    <li><a href="index.html#jewellery">Jewellery</a></li>
+                    <li><a href="index.html#birthday">Birthday gifts</a></li>
+                    <li><a href="index.html#gift-categories">Gift categories</a></li>
+                </ul>
+            </div>
+
+            <div class="col-6 col-lg-3">
+                <h3>Sell</h3>
+                <ul>
+                    <li><a href="https://www.etsy.com/sell">Sell on Etsy</a></li>
+                    <li><a href="https://www.etsy.com/">Etsy marketplace</a></li>
+                </ul>
+            </div>
+
+            <div class="col-6 col-lg-3">
+                <h3>About</h3>
+                <ul>
+                    <li><a href="https://www.etsy.com/about">About Etsy</a></li>
+                    <li><a href="https://www.etsy.com/legal">Policies</a></li>
+                </ul>
+            </div>
+
+            <div class="col-6 col-lg-3">
+                <h3>Help</h3>
+                <ul>
+                    <li><a href="https://help.etsy.com/">Help Centre</a></li>
+                    <li><a href="cart.html">Your cart</a></li>
+                    <li><a href="login.html">Your account</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <span><i class="bi bi-globe"></i> Pakistan</span>
+            <span>Educational project inspired by Etsy.</span>
+        </div>
+    </div>
+</footer>
+
+<script src="js/common.js"></script>
+<script src="js/product.js"></script>
+</body>
+</html>
