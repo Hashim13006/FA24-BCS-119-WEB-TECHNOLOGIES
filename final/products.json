@@ -1,0 +1,110 @@
+[
+  {
+    "name": "Glass Birth Month Flower",
+    "price": 1.9,
+    "originalPrice": 3.8,
+    "category": "birthday",
+    "image": "/images/bday_3.webp",
+    "description": "Glass Birth Month Flower, a handmade item that makes a thoughtful gift.",
+    "stock": 10
+  },
+  {
+    "name": "Personalized Birthstone Necklace",
+    "price": 17.58,
+    "originalPrice": 39.05,
+    "category": "birthday",
+    "image": "/images/bday_2.avif",
+    "description": "Personalized Birthstone Necklace, a handmade item that makes a thoughtful gift.",
+    "stock": 7
+  },
+  {
+    "name": "Personalized Glasses Case",
+    "price": 8.96,
+    "originalPrice": 35.85,
+    "category": "birthday",
+    "image": "/images/bday_1.webp",
+    "description": "Personalized Glasses Case, a handmade item that makes a thoughtful gift.",
+    "stock": 10
+  },
+  {
+    "name": "Advent Calendars",
+    "price": 24.5,
+    "originalPrice": 34.99,
+    "category": "gifts",
+    "image": "/images/gift_3.webp",
+    "description": "Advent Calendars, a handmade item that makes a thoughtful gift.",
+    "stock": 3
+  },
+  {
+    "name": "Citrine Jewellery",
+    "price": 29.99,
+    "originalPrice": 45.99,
+    "category": "gifts",
+    "image": "/images/gift_2.webp",
+    "description": "Citrine Jewellery, a handmade item that makes a thoughtful gift.",
+    "stock": 10
+  },
+  {
+    "name": "Personalised Tree Decorations",
+    "price": 14.99,
+    "originalPrice": 22.99,
+    "category": "gifts",
+    "image": "/images/gift_1.webp",
+    "description": "Personalised Tree Decorations, a handmade item that makes a thoughtful gift.",
+    "stock": 5
+  },
+  {
+    "name": "Gold Helix Piercing Jewelry",
+    "price": 85.25,
+    "originalPrice": 110.0,
+    "category": "gold",
+    "image": "/images/14k_3.avif",
+    "description": "Gold Helix Piercing Jewelry, a handmade item that makes a thoughtful gift.",
+    "stock": 8
+  },
+  {
+    "name": "Cartilage Tragus Stud with Diamond",
+    "price": 120.5,
+    "originalPrice": 150.0,
+    "category": "gold",
+    "image": "/images/14k_2.avif",
+    "description": "Cartilage Tragus Stud with Diamond, a handmade item that makes a thoughtful gift.",
+    "stock": 10
+  },
+  {
+    "name": "14K Solid Gold Tiny Hoop Earring",
+    "price": 45.0,
+    "originalPrice": 60.0,
+    "category": "gold",
+    "image": "/images/14k_1.avif",
+    "description": "14K Solid Gold Tiny Hoop Earring, a handmade item that makes a thoughtful gift.",
+    "stock": 10
+  },
+  {
+    "name": "Handwritten Signature Bracelet",
+    "price": 9.75,
+    "originalPrice": 19.5,
+    "category": "jewellery",
+    "image": "/images/jewellery_3.avif",
+    "description": "Handwritten Signature Bracelet, a handmade item that makes a thoughtful gift.",
+    "stock": 2
+  },
+  {
+    "name": "Dainty Birthstone Ring in Gold",
+    "price": 18.5,
+    "originalPrice": 35.0,
+    "category": "jewellery",
+    "image": "/images/jewellery_2.avif",
+    "description": "Dainty Birthstone Ring in Gold, a handmade item that makes a thoughtful gift.",
+    "stock": 1
+  },
+  {
+    "name": "Custom Name Necklace",
+    "price": 12.99,
+    "originalPrice": 25.99,
+    "category": "jewellery",
+    "image": "/images/jewellery_1.avif",
+    "description": "Custom Name Necklace, a handmade item that makes a thoughtful gift.",
+    "stock": 0
+  }
+]
